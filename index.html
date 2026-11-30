@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Amar Kaushal — B.Tech CSE Student & Full-Stack Developer at Newton School of Technology, ADYPU, Pune." />
+  <title>Amar Kaushal</title>
+
+  <!-- Favicon (inline SVG — Executive Slate & Cobalt) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23090b10'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23f8fafc'>A<tspan fill='%233b82f6'>.</tspan></text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Remix Icon -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- AMBIENT MOTION GRAPHICS CANVAS -->
+  <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- AMBIENT AURORA GLOW BLOBS -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora aurora--1"></div>
+    <div class="aurora aurora--2"></div>
+  </div>
+
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ░░░ NAVBAR ░░░ -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav__logo">Amar<span>.</span></a>
+
+      <div class="nav__menu" id="navMenu">
+        <ul class="nav__list">
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
+          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#contributions" class="nav__link">Contributions</a></li>
+          <li><a href="#beyond" class="nav__link">Beyond Code</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </div>
+
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ░░░ HERO ░░░ -->
+    <section class="hero section" id="hero">
+
+      <!-- Fixed vertical socials (desktop) -->
+      <div class="hero__socials-fixed" aria-label="Social links">
+        <a href="https://github.com/AmarKaushal" target="_blank" rel="noopener" aria-label="GitHub"><i
+            class="ri-github-fill"></i></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+            class="ri-linkedin-box-fill"></i></a>
+        <a href="https://leetcode.com" target="_blank" rel="noopener" aria-label="LeetCode"><i
+            class="ri-code-s-slash-line"></i></a>
+        <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener" aria-label="GeeksforGeeks"><i
+            class="ri-braces-line"></i></a>
+        <div class="hero__socials-line"></div>
+      </div>
+
+      <div class="container hero__container">
+        <!-- Greeting -->
+        <p class="hero__greeting reveal">Hello, I'm</p>
+
+        <!-- Portrait + Radial Orb -->
+        <div class="hero__visual">
+          <div class="hero__orb" aria-hidden="true"></div>
+          <div class="hero__portrait-wrap reveal" data-delay="80">
+            <img src="assets/avatar.png" alt="Amar Kaushal" class="hero__portrait" id="heroPortrait" />
+          </div>
+        </div>
+
+        <!-- Overlapping Display Name (letter-by-letter drop animation) -->
+        <h1 class="hero__name" id="heroName">AMAR KAUSHAL</h1>
+
+        <!-- Subtitle + bio + CTAs stacked below -->
+        <p class="hero__role reveal" data-delay="520">B.Tech CSE Student &amp; Full-Stack Developer</p>
+        <p class="hero__bio reveal" data-delay="620">
+          Building web apps, local-first browser extensions, and open-source C/C++ tools from Pune, India.
+        </p>
+
+        <div class="hero__cta reveal" data-delay="720">
+          <a href="#contributions" class="btn btn--primary">
+            <i class="ri-git-pull-request-line"></i> View Contributions
+          </a>
+          <a href="https://github.com/AmarKaushal" target="_blank" rel="noopener" class="btn btn--ghost">
+            <i class="ri-github-fill"></i> GitHub Profile
+          </a>
+        </div>
+
+        <!-- Mobile/Tablet socials (shown <= 968px) -->
+        <div class="hero__socials-mobile reveal" data-delay="300">
+          <a href="https://github.com/AmarKaushal" target="_blank" rel="noopener" aria-label="GitHub"><i
+              class="ri-github-fill"></i></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+              class="ri-linkedin-box-fill"></i></a>
+          <a href="https://leetcode.com" target="_blank" rel="noopener" aria-label="LeetCode"><i
+              class="ri-code-s-slash-line"></i></a>
+          <a href="https://www.geeksforgeeks.org" target="_blank" rel="noopener" aria-label="GeeksforGeeks"><i
+              class="ri-braces-line"></i></a>
+        </div>
+      </div>
+
+      <!-- Scroll down indicator -->
+      <a href="#about" class="hero__scroll-cue" id="heroScrollCue" aria-label="Scroll to About section">
+        <span class="hero__scroll-text">Scroll</span>
+        <span class="hero__scroll-track"><span class="hero__scroll-pulse"></span></span>
+      </a>
+    </section>
+
+    <!-- ░░░ KINETIC MARQUEE ░░░ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack">
+        <div class="marquee__group">
+          <span>C / C++</span><span class="marquee__dot">◆</span>
+          <span>PYTHON</span><span class="marquee__dot">◆</span>
+          <span>MERN STACK</span><span class="marquee__dot">◆</span>
+          <span>CHROME MV3</span><span class="marquee__dot">◆</span>
+          <span>OLLAMA LOCAL AI</span><span class="marquee__dot">◆</span>
+          <span>OPEN SOURCE</span><span class="marquee__dot">◆</span>
+          <span>SYSTEMS</span><span class="marquee__dot">◆</span>
+        </div>
+        <div class="marquee__group">
+          <span>C / C++</span><span class="marquee__dot">◆</span>
+          <span>PYTHON</span><span class="marquee__dot">◆</span>
+          <span>MERN STACK</span><span class="marquee__dot">◆</span>
+          <span>CHROME MV3</span><span class="marquee__dot">◆</span>
+          <span>OLLAMA LOCAL AI</span><span class="marquee__dot">◆</span>
+          <span>OPEN SOURCE</span><span class="marquee__dot">◆</span>
+          <span>SYSTEMS</span><span class="marquee__dot">◆</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ░░░ ABOUT ░░░ -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Who I Am</span>
+          <h2 class="section__title">About Me</h2>
+        </div>
+
+        <div class="about__grid">
+          <!-- Left narrative card -->
+          <div class="glass-card about__bio-card reveal">
+            <p class="about__text">
+              I'm a <strong>first-year B.Tech Computer Science &amp; Engineering student</strong> at
+              <strong>Newton School of Technology, ADYPU Campus</strong> — Pune, India.
+            </p>
+            <p class="about__text">
+              My work sits at the intersection of systems thinking and product craft: building local-first Chrome
+              extensions,
+              full-stack MERN applications, and contributing to open-source C/C++ and Python repositories on GitHub.
+              I write clean, maintainable code and care deeply about the fundamentals.
+            </p>
+            <ul class="about__meta">
+              <li><i class="ri-map-pin-2-line"></i> Pune, Maharashtra, India</li>
+              <li><i class="ri-graduation-cap-line"></i> Newton School of Technology — ADYPU</li>
+              <li><i class="ri-calendar-todo-line"></i> B.Tech CSE · First Year · 2025 Batch</li>
+            </ul>
+            <span class="about__avail"><span class="pulse"></span> Open to internships &amp; collaborations</span>
+          </div>
+
+          <!-- Right 2×2 bento stat grid -->
+          <div class="about__bento">
+            <div class="bento-cell reveal" data-delay="50">
+              <span class="bento-num" data-count="10" data-suffix="+">10+</span>
+              <span class="bento-label">Open Source PRs Merged</span>
+            </div>
+            <div class="bento-cell reveal" data-delay="100">
+              <span class="bento-num" data-count="12">12</span>
+              <span class="bento-label">Public GitHub Repos</span>
+            </div>
+            <div class="bento-cell reveal" data-delay="150">
+              <span class="bento-num mono">C++/MERN</span>
+              <span class="bento-label">Primary Stack</span>
+            </div>
+            <div class="bento-cell reveal" data-delay="200">
+              <span class="bento-num">Pune, IN</span>
+              <span class="bento-label">Location</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ SKILLS ░░░ -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">What I Know</span>
+          <h2 class="section__title">Technical Skills</h2>
+        </div>
+
+        <div class="skills__grid">
+
+          <div class="glass-card skill-card reveal" data-delay="0">
+            <div class="skill-card__icon"><i class="ri-code-s-slash-line"></i></div>
+            <h3 class="skill-card__title">Languages</h3>
+            <div class="tags">
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal" data-delay="80">
+            <div class="skill-card__icon"><i class="ri-stack-line"></i></div>
+            <h3 class="skill-card__title">Web &amp; Backend</h3>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Mongoose</span>
+              <span class="tag">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal" data-delay="160">
+            <div class="skill-card__icon"><i class="ri-cpu-line"></i></div>
+            <h3 class="skill-card__title">Systems &amp; AI</h3>
+            <div class="tags">
+              <span class="tag">Chrome MV3</span>
+              <span class="tag">Tesseract.js</span>
+              <span class="tag">PDF.js</span>
+              <span class="tag">Ollama LLM</span>
+              <span class="tag">Android APK</span>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal" data-delay="240">
+            <div class="skill-card__icon"><i class="ri-tools-line"></i></div>
+            <h3 class="skill-card__title">Tools &amp; Workflow</h3>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">macOS / Zsh</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Postman</span>
+              <span class="tag">Vercel</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ PROJECTS (GITHUB INTEGRATION) ░░░ -->
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">GitHub Repositories</span>
+          <h2 class="section__title">Featured Projects</h2>
+          <p class="section__sub">
+            Synced with my GitHub profile <a href="https://github.com/AmarKaushal" target="_blank" rel="noopener"
+              class="accent-link">github.com/AmarKaushal</a>
+          </p>
+        </div>
+
+        <!-- Integrated GitHub Profile Card -->
+        <!-- <div class="glass-card gh-profile reveal" id="ghProfileCard">
+          <div class="gh-profile__identity">
+            <div class="gh-profile__avatar-wrap">
+              <img src="https://avatars.githubusercontent.com/u/238673216?v=4" alt="AmarKaushal GitHub Avatar"
+                class="gh-profile__avatar" loading="lazy" />
+            </div>
+            <div class="gh-profile__meta">
+              <div class="gh-profile__name-row">
+                <h3 class="gh-profile__name">Amar Kaushal</h3>
+                <span class="gh-profile__handle mono">@AmarKaushal</span>
+              </div>
+              <p class="gh-profile__bio" id="ghProfileBio">Namaste Everyone , My Name is Amar Kaushal</p>
+            </div>
+          </div> -->
+
+        <!-- <div class="gh-profile__actions">
+          <div class="gh-profile__stats">
+            <div class="gh-stat">
+              <span class="gh-stat__val" id="ghRepoCount">12</span>
+              <span class="gh-stat__lbl">Public Repos</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat__val">9</span>
+              <span class="gh-stat__lbl">Original</span>
+            </div>
+            <div class="gh-stat">
+              <span class="gh-stat__val">3</span>
+              <span class="gh-stat__lbl">Forks</span>
+            </div>
+          </div> -->
+
+        <!-- <a href="https://github.com/AmarKaushal?tab=repositories" target="_blank" rel="noopener"
+          class="btn btn--primary gh-profile__btn">
+          <i class="ri-github-fill"></i> Explore GitHub
+        </a>
+      </div>
+      </div> -->
+
+        <!-- Repository Filter Controls -->
+        <div class="repo-filters reveal" role="tablist" aria-label="Filter GitHub repositories">
+          <button class="repo-filter active" type="button" data-filter="featured" role="tab" aria-selected="true">
+            Featured (4)
+          </button>
+          <button class="repo-filter" type="button" data-filter="all" role="tab" aria-selected="false">
+            All Repos (12)
+          </button>
+          <button class="repo-filter" type="button" data-filter="original" role="tab" aria-selected="false">
+            Original (9)
+          </button>
+          <button class="repo-filter" type="button" data-filter="fork" role="tab" aria-selected="false">
+            Forks (3)
+          </button>
+        </div>
+
+        <div class="projects__grid" id="projectsGrid">
+
+          <!-- 01 -->
+          <article class="project-card reveal" data-delay="0" data-featured="true" data-kind="original"
+            data-repo="Project---HacktoberFest">
+            <div class="project-card__top">
+              <div class="project-card__index">01</div>
+              <span class="project-card__badge">JavaScript · Original</span>
+            </div>
+            <h3 class="project-card__title">Project---HacktoberFest</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Project---HacktoberFest</span> · Updated Oct
+              2026
+            </p>
+            <p class="project-card__desc">
+              Chrome side-panel extension project featuring <span class="mono">manifest.json</span>,
+              <span class="mono">sidepanel.html</span>, content redaction modules (<span class="mono">content.js</span>,
+              <span class="mono">detectors.js</span>, <span class="mono">fakes.js</span>), local
+              <span class="mono">ollama.js</span> integration, and a <span class="mono">tests/</span> suite
+              (spec in <span class="mono">MaskIN_Final_Spec.pdf</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Chrome Extension</span>
+              <span class="tag">Ollama</span>
+              <span class="tag">1 Fork</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Project---HacktoberFest" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 02 -->
+          <article class="project-card reveal" data-delay="80" data-featured="true" data-kind="original"
+            data-repo="dsa-problem-solving">
+            <div class="project-card__top">
+              <div class="project-card__index">02</div>
+              <span class="project-card__badge">C++ · Original</span>
+            </div>
+            <h3 class="project-card__title">dsa-problem-solving</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/dsa-problem-solving</span> · Updated Oct 2026
+            </p>
+            <p class="project-card__desc">
+              "focus on consistency" — Structured C++ Data Structures &amp; Algorithms practice repository organized by
+              topic folders starting with <span class="mono">01-arrays/</span>.
+            </p>
+            <div class="tags">
+              <span class="tag">C++</span>
+              <span class="tag">DSA</span>
+              <span class="tag">01-arrays</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/dsa-problem-solving" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-card reveal" data-delay="0" data-featured="true" data-kind="original"
+            data-repo="Practice-Projects">
+            <div class="project-card__top">
+              <div class="project-card__index">03</div>
+              <span class="project-card__badge">CSS / Web · Original</span>
+            </div>
+            <h3 class="project-card__title">Practice-Projects</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Practice-Projects</span> · Updated Nov 2025</p>
+            <p class="project-card__desc">
+              Consolidated frontend mini-app repository containing five browser utilities:
+              <span class="mono">Basic-Calculator</span>, <span class="mono">BgColor-Changer</span>,
+              <span class="mono">Olympic2028-Timer</span>, <span class="mono">Quotes-Generator</span>, and
+              <span class="mono">RealTime-Clock</span>.
+            </p>
+            <div class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">HTML</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">5 Apps</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Practice-Projects" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-card reveal" data-delay="80" data-featured="true" data-kind="fork" data-repo="c">
+            <div class="project-card__top">
+              <div class="project-card__index">04</div>
+              <span class="project-card__badge">Exercism C · Fork</span>
+            </div>
+            <h3 class="project-card__title">c</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/c</span> · Updated Nov 2026</p>
+            <p class="project-card__desc">
+              Exercism exercises in C — forked upstream workspace used for C track practice, verification, and
+              open-source maintenance contributions (<span class="mono">exercism.org/tracks/c</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">C</span>
+              <span class="tag">Exercism</span>
+              <span class="tag">Fork</span>
+            </div>
+            <div class="project-card__links">
+              <a href="https://github.com/AmarKaushal/c" target="_blank" rel="noopener" class="project-card__link">
+                <i class="ri-github-line"></i> Open Repository
+              </a>
+              <a href="https://exercism.org/tracks/c" target="_blank" rel="noopener" class="project-card__link">
+                <i class="ri-external-link-line"></i> Track
+              </a>
+            </div>
+          </article>
+
+          <!-- 05 (visible under All / Fork) -->
+          <article class="project-card reveal is-hidden" data-delay="0" data-featured="false" data-kind="fork"
+            data-repo="minigit">
+            <div class="project-card__top">
+              <div class="project-card__index">05</div>
+              <span class="project-card__badge">Repository · Fork</span>
+            </div>
+            <h3 class="project-card__title">minigit</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/minigit</span> · Updated Oct 2026</p>
+            <p class="project-card__desc">
+              Forked repository hosted under <span class="mono">AmarKaushal/minigit</span> on GitHub.
+            </p>
+            <div class="tags">
+              <span class="tag">Fork</span>
+              <span class="tag">GitHub</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/minigit" target="_blank" rel="noopener" class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 06 -->
+          <article class="project-card reveal is-hidden" data-delay="60" data-featured="false" data-kind="original"
+            data-repo="AmarKaushal">
+            <div class="project-card__top">
+              <div class="project-card__index">06</div>
+              <span class="project-card__badge">Profile · Original</span>
+            </div>
+            <h3 class="project-card__title">AmarKaushal</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/AmarKaushal</span> · Updated Sep 2026</p>
+            <p class="project-card__desc">
+              Special GitHub profile repository powering the introduction README displayed on
+              <span class="mono">github.com/AmarKaushal</span>.
+            </p>
+            <div class="tags">
+              <span class="tag">Markdown</span>
+              <span class="tag">Profile README</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/AmarKaushal" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 07 -->
+          <article class="project-card reveal is-hidden" data-delay="0" data-featured="false" data-kind="fork"
+            data-repo="SnAIPullRequestDemo">
+            <div class="project-card__top">
+              <div class="project-card__index">07</div>
+              <span class="project-card__badge">Git Workflow · Fork</span>
+            </div>
+            <h3 class="project-card__title">SnAIPullRequestDemo</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/SnAIPullRequestDemo</span> · Updated Sep 2026
+            </p>
+            <p class="project-card__desc">
+              This is a practice of, how to raise pull request — forked workflow repo for Git branching and PR practice.
+            </p>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">Pull Requests</span>
+              <span class="tag">Fork</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/SnAIPullRequestDemo" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 08 -->
+          <article class="project-card reveal is-hidden" data-delay="60" data-featured="false" data-kind="original"
+            data-repo="Basic-Calculator">
+            <div class="project-card__top">
+              <div class="project-card__index">08</div>
+              <span class="project-card__badge">CSS · Archived</span>
+            </div>
+            <h3 class="project-card__title">Basic-Calculator</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Basic-Calculator</span> · Nov 2025</p>
+            <p class="project-card__desc">
+              Archived standalone frontend calculator repository (later consolidated inside
+              <span class="mono">Practice-Projects</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Archived</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Basic-Calculator" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 09 -->
+          <article class="project-card reveal is-hidden" data-delay="0" data-featured="false" data-kind="original"
+            data-repo="Quotes-Generator">
+            <div class="project-card__top">
+              <div class="project-card__index">09</div>
+              <span class="project-card__badge">CSS · Archived</span>
+            </div>
+            <h3 class="project-card__title">Quotes-Generator</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Quotes-Generator</span> · Oct 2025</p>
+            <p class="project-card__desc">
+              Archived standalone frontend quote generator repository (later consolidated inside
+              <span class="mono">Practice-Projects</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Archived</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Quotes-Generator" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 10 -->
+          <article class="project-card reveal is-hidden" data-delay="60" data-featured="false" data-kind="original"
+            data-repo="BgColor-Changer">
+            <div class="project-card__top">
+              <div class="project-card__index">10</div>
+              <span class="project-card__badge">CSS · Archived</span>
+            </div>
+            <h3 class="project-card__title">BgColor-Changer</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/BgColor-Changer</span> · Oct 2025</p>
+            <p class="project-card__desc">
+              Archived standalone background color switcher repository (later consolidated inside
+              <span class="mono">Practice-Projects</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Archived</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/BgColor-Changer" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 11 -->
+          <article class="project-card reveal is-hidden" data-delay="0" data-featured="false" data-kind="original"
+            data-repo="Olympic-CountDown-Timer">
+            <div class="project-card__top">
+              <div class="project-card__index">11</div>
+              <span class="project-card__badge">CSS · Archived</span>
+            </div>
+            <h3 class="project-card__title">Olympic-CountDown-Timer</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Olympic-CountDown-Timer</span> · Oct 2025</p>
+            <p class="project-card__desc">
+              Archived standalone countdown timer repository for Olympic 2028 (later consolidated inside
+              <span class="mono">Practice-Projects</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">CSS</span>
+              <span class="tag">HTML</span>
+              <span class="tag">Archived</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Olympic-CountDown-Timer" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+          <!-- 12 -->
+          <article class="project-card reveal is-hidden" data-delay="60" data-featured="false" data-kind="original"
+            data-repo="Real-Time-Clock">
+            <div class="project-card__top">
+              <div class="project-card__index">12</div>
+              <span class="project-card__badge">HTML · Archived</span>
+            </div>
+            <h3 class="project-card__title">Real-Time-Clock</h3>
+            <p class="project-card__sub"><span class="mono">AmarKaushal/Real-Time-Clock</span> · Oct 2025</p>
+            <p class="project-card__desc">
+              Archived standalone real-time digital clock repository (later consolidated inside
+              <span class="mono">Practice-Projects</span>).
+            </p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Archived</span>
+            </div>
+            <a href="https://github.com/AmarKaushal/Real-Time-Clock" target="_blank" rel="noopener"
+              class="project-card__link">
+              <i class="ri-github-line"></i> Open Repository
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ CONTRIBUTIONS ░░░ -->
+    <section class="contributions section" id="contributions">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Open Source</span>
+          <h2 class="section__title">GitHub Contributions</h2>
+          <p class="section__sub">
+            10 pull requests merged to <a href="https://github.com/S-AI-Projects/c/pulls" target="_blank" rel="noopener"
+              class="accent-link">S-AI-Projects/c</a>
+            (Exercism C track) · Hacktoberfest
+          </p>
+        </div>
+
+        <div class="contrib__grid">
+
+          <article class="contrib-card reveal" data-delay="0">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T031</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">matching-brackets</h4>
+            <p class="contrib-card__desc">Documented paired bracket, empty-string, and unpaired-bracket edge cases in
+              <span class="mono">tests.toml</span> and <span class="mono">matching-brackets.md</span>.
+            </p>
+            <a href="https://github.com/S-AI-Projects/c/pull/62" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #62</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="60">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T032</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">bob</h4>
+            <p class="contrib-card__desc">Added <span class="mono">configlet sync</span> test-regeneration workflow docs
+              in <span class="mono">bob.md</span> and created a Python validation script.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/63" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #63</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="0">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T033</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">intergalactic-transmission</h4>
+            <p class="contrib-card__desc">Verified parity-bit failure detection via isolated mutation testing; added
+              learner debugging hints in <span class="mono">hints.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/64" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #64</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="60">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T034</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">rational-numbers</h4>
+            <p class="contrib-card__desc">Refactored <span class="mono">nth_root</span> params to <span
+                class="mono">base_value / root_degree</span> with inline docs in <span class="mono">example.c</span>.
+            </p>
+            <a href="https://github.com/S-AI-Projects/c/pull/65" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #65</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="0">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T035</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">grains</h4>
+            <p class="contrib-card__desc">Documented O(1) constant-time/space bit-shift complexity across the fixed 1–64
+              square domain in <span class="mono">grains.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/66" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #66</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="60">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T036</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">binary-search-tree</h4>
+            <p class="contrib-card__desc">Added trade-off guidance on dynamic pointer nodes vs. flat array
+              representations in <span class="mono">hints.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/67" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #67</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="0">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T037</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">secret-handshake</h4>
+            <p class="contrib-card__desc">Documented C callee heap-ownership rules and bitwise masking (<span
+                class="mono">1 &lt;&lt; i</span>) in <span class="mono">hints.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/68" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #68</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="60">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T038</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">largest-series-product</h4>
+            <p class="contrib-card__desc">Mapped <span class="mono">.meta/config.json</span> file roles and validated
+              structure in <span class="mono">largest-series-product.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/69" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #69</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="0">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T039</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">phone-number</h4>
+            <p class="contrib-card__desc">Designed isolated temp-copy test-runner workflow in <span
+                class="mono">phone-number.md</span> for verifying reference solutions without touching learner files.
+            </p>
+            <a href="https://github.com/S-AI-Projects/c/pull/70" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #70</a>
+          </article>
+
+          <article class="contrib-card reveal" data-delay="60">
+            <div class="contrib-card__top">
+              <span class="mono-badge">R48-T040</span>
+              <span class="pr-pill"><i class="ri-git-pull-request-line"></i> PR Submitted</span>
+            </div>
+            <h4 class="contrib-card__title">pangram</h4>
+            <p class="contrib-card__desc">Added specification contract and input/output edge-case walkthrough (valid,
+              missing letters, empty/null) in <span class="mono">hints.md</span>.</p>
+            <a href="https://github.com/S-AI-Projects/c/pull/71" target="_blank" rel="noopener"
+              class="contrib-card__link"><i class="ri-external-link-line"></i> PR #71</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ BEYOND CODE ░░░ -->
+    <section class="beyond section" id="beyond">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">The Human Behind the Code</span>
+          <h2 class="section__title">Beyond Code</h2>
+        </div>
+
+        <div class="beyond__grid">
+
+          <div class="glass-card beyond-card reveal" data-delay="0">
+            <div class="beyond-card__icon"><i class="ri-terminal-box-line"></i></div>
+            <h3 class="beyond-card__title">Data Structures &amp; Algorithms</h3>
+            <p class="beyond-card__desc">
+              Practicing C++ arrays, pointers, linked lists, stacks, hashing, and bit manipulation
+              systematically on LeetCode and GeeksforGeeks. Turning abstract problems into clean, efficient solutions.
+            </p>
+            <div class="tags">
+              <span class="tag">C++</span><span class="tag">LeetCode</span><span class="tag">GeeksforGeeks</span><span
+                class="tag">DSA</span>
+            </div>
+          </div>
+
+          <div class="glass-card beyond-card reveal" data-delay="120">
+            <div class="beyond-card__icon"><i class="ri-line-chart-line"></i></div>
+            <h3 class="beyond-card__title">Quantitative Market Analysis</h3>
+            <p class="beyond-card__desc">
+              Studying price action, EMA structures, Smart Money Concepts, and risk discipline on
+              TradingView across Indian equities, indices, and crypto markets. The same systems thinking that
+              drives my code — applied to market microstructure.
+            </p>
+            <div class="tags">
+              <span class="tag">Price Action</span><span class="tag">EMA</span><span class="tag">SMC</span><span
+                class="tag">TradingView</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░░ CONTACT ░░░ -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact__box reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="contact__title">Let's Connect</h2>
+          <p class="contact__sub">
+            Have a project, internship opportunity, or collaboration in mind?
+          </p>
+
+          <!--
+            EMAIL: Replace 'amarkaushal@example.com' in BOTH:
+              1. The data-email attribute below
+              2. The CONTACT_EMAIL constant in script.js (line ~12)
+          -->
+          <button class="btn btn--primary btn--lg" id="copyEmailBtn" data-email="amarkaushal@example.com">
+            <i class="ri-mail-send-line" id="copyIcon"></i>
+            <span id="copyText">Copy Email</span>
+          </button>
+
+          <div class="contact__links">
+            <a href="https://github.com/AmarKaushal" target="_blank" rel="noopener" class="contact__icon-link"
+              aria-label="GitHub">
+              <i class="ri-github-fill"></i>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact__icon-link"
+              aria-label="LinkedIn">
+              <i class="ri-linkedin-box-fill"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">© 2026 Amar Kaushal &nbsp;•&nbsp; Built from scratch in Pune</span>
+      <a href="#hero" class="footer__top" aria-label="Back to top"><i class="ri-arrow-up-line"></i></a>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <i class="ri-checkbox-circle-fill"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
